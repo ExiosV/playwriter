@@ -555,13 +555,13 @@ you can open files when i ask me "open in zed the line where ..." using the comm
 
 - NEVER write comments that reference changes between previous and old code generated between iterations of our conversation. do that in prompt instead. comments should be used for information of the current code. code that is deleted does not matter.
 
-- use early returns (and breaks in loops): do not nest code too much. follow the go best practice of if statements: avoid else, nest as little as possible, use top level ifs. minimize nesting. instead of doing `if (x) { if (b) {} }` you should do `if (x && b) {};` for example. you can always convert multiple nested ifs or elses into many linear ifs at one nesting level. use the @think tool for this if necessary.
+- use early returns (and breaks in loops): do not nest code too much. follow the go best practice of if statements: avoid else, nest as little as possible, use top level ifs. minimize nesting. instead of doing `if (x) { if (b) {} }` you should do `if (x && b) {};` for example. you can always convert multiple nested ifs or elses into many linear ifs at one nesting level.
 
 - typecheck after updating code: after any change to typescript code ALWAYS run the `pnpm typecheck` script of that package, or if there is no typecheck script run `pnpm tsc` yourself
 
-- do not use any: you must NEVER use any. if you find yourself using `as any` or `:any`, use the @think tool to think hard if there are types you can import instead. do even a search in the project for what the type could be. any should be used as a last resort.
+- do not use any. if you find yourself using `as any` or `:any`, look for types you can import instead, and search the project for what the type could be. any is a last resort.
 
-- NEVER do `(x as any).field` or `'field' in x` before checking if the code compiles first without it. the code probably doesn't need any or the in check. even if it does not compile, use think tool first! before adding (x as any).something, ALWAYS read the .d.ts to understand the types
+- do not write `(x as any).field` or `'field' in x` before you check that the code compiles without it. the code probably doesn't need any or the in check. before adding (x as any).something, read the .d.ts to understand the types
 
 - do not declare uninitialized variables that are defined later in the flow. instead use an IIFE with returns. this way there is less state. also define the type of the variable before the iife. here is an example:
 
@@ -796,7 +796,7 @@ tests should strive to be as simple as possible. the best test is a simple `.toM
 
 try to use only describe and test in your tests. do not use beforeAll, before, etc if not strictly required.
 
-NEVER write tests for react components or react hooks. NEVER write tests for react components. you will be fired if you do.
+do not write tests for react components or react hooks.
 
 sometimes tests work directly on database data, using prisma. to run these tests you have to use the package.json script, which will call `doppler run -- vitest` or similar. never run doppler cli yourself as you could delete or update production data. tests generally use a staging database instead.
 
