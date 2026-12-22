@@ -561,7 +561,7 @@ you can open files when i ask me "open in zed the line where ..." using the comm
 
 - do not use any. if you find yourself using `as any` or `:any`, look for types you can import instead, and search the project for what the type could be. any is a last resort.
 
-- do not write `(x as any).field` or `'field' in x` before you check that the code compiles without it. the code probably doesn't need any or the in check. before adding (x as any).something, read the .d.ts to understand the types
+- do not write `(x as any).field` or `'field' in x` before you check that the code compiles without it. the code probably doesn't need any or the in check. even if it does not compile, look for the right types first: before adding (x as any).something, read the .d.ts to understand the types
 
 - do not declare uninitialized variables that are defined later in the flow. instead use an IIFE with returns. this way there is less state. also define the type of the variable before the iife. here is an example:
 
